@@ -1,0 +1,14 @@
+{
+  "name": "kids-money-jars",
+  "version": "1.0.0",
+  "description": "Allowance with spend, save and give jars, chores and 'Bank of Mom & Dad' interest.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/kids-money-jars/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

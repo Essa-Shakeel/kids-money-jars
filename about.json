@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Splits each allowance, chore payment or gift across Spend, Save and Give jars by the percentages you set",
+    "Keeps the jars to the cent, so the parts always add up to the amount paid in",
+    "Refuses a spend larger than the Spend jar balance",
+    "Pays monthly interest on the Save jar, set as a percent a month",
+    "Tracks progress toward a savings goal for each kid, with a history of every entry, saved in the browser"
+  ],
+  "how": "Each amount is split as `amount x percent / 100` per jar, rounded with the largest-remainder method so the cents add up exactly. Interest is `Save balance x rate / 100`, rounded to the cent. Goal progress is `Save balance / goal`, capped at 1. Every jar balance is the sum of its ledger lines.",
+  "topics": ["kids-money", "allowance", "budgeting"]
+}

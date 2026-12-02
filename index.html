@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" style="--accent:#a16207">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kids Money Jars · Free Open-Source Calculator</title>
+<meta name="description" content="Allowance with spend, save and give jars, chores and 'Bank of Mom & Dad' interest.">
+<meta property="og:title" content="Kids Money Jars">
+<meta property="og:description" content="Allowance with spend, save and give jars, chores and 'Bank of Mom & Dad' interest.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/kids-money-jars/">
+<meta property="og:image" content="https://essa-shakeel.github.io/kids-money-jars/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/kids-money-jars/assets/og.png">
+<meta name="theme-color" content="#a16207">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a16207'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#98 · Everyday Money</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/kids-money-jars">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Kids Money Jars</h1>
+    <p class="lead">Allowance with spend, save and give jars, chores and 'Bank of Mom & Dad' interest.</p>
+  </section>
+
+  <div class="grid wide">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Kids and jars</h2>
+      <p class="muted">Each kid has an emoji, a weekly allowance and a split of every amount into three jars. Keep each split at 100 in total.</p>
+      <h3>First kid</h3>
+      <div class="row">
+        <label class="field"><span>Name</span><input type="text" name="k0_name" value="Ava"></label>
+        <label class="field"><span>Emoji</span><input type="text" name="k0_avatar" value="🦊" maxlength="4"></label>
+        <label class="field"><span>Weekly allowance ($)</span><input type="number" name="k0_allowance" value="10" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Spend jar (%)</span><input type="number" name="k0_spend" value="50" min="0" step="any"></label>
+        <label class="field"><span>Save jar (%)</span><input type="number" name="k0_save" value="40" min="0" step="any"></label>
+        <label class="field"><span>Give jar (%)</span><input type="number" name="k0_give" value="10" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Savings goal</span><input type="text" name="k0_goal" value="Roller skates"></label>
+        <label class="field"><span>Goal amount ($)</span><input type="number" name="k0_target" value="85" min="0" step="any"></label>
+      </div>
+      <h3>Second kid</h3>
+      <div class="row">
+        <label class="field"><span>Name</span><input type="text" name="k1_name" value="Liam"></label>
+        <label class="field"><span>Emoji</span><input type="text" name="k1_avatar" value="🐼" maxlength="4"></label>
+        <label class="field"><span>Weekly allowance ($)</span><input type="number" name="k1_allowance" value="8" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Spend jar (%)</span><input type="number" name="k1_spend" value="40" min="0" step="any"></label>
+        <label class="field"><span>Save jar (%)</span><input type="number" name="k1_save" value="50" min="0" step="any"></label>
+        <label class="field"><span>Give jar (%)</span><input type="number" name="k1_give" value="10" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Savings goal</span><input type="text" name="k1_goal" value="Hockey stick"></label>
+        <label class="field"><span>Goal amount ($)</span><input type="number" name="k1_target" value="120" min="0" step="any"></label>
+      </div>
+      <label class="field"><span>Bank of Mom and Dad interest (% a month)</span><input type="number" name="interest" value="5" min="0" step="any"><small>Paid on the Save jar when you press the interest button below.</small></label>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div id="kids"></div>
+      <h3>Jar balances</h3>
+      <div class="chart short"><canvas id="chart" role="img" aria-label="Stacked bar chart of the Spend, Save and Give jar balances for each kid"></canvas></div>
+      <h3>Latest entries</h3>
+      <div id="table"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Add to the jars</h2>
+    <form id="entry" class="row" autocomplete="off" onsubmit="return false">
+      <label class="field"><span>Kid</span><select name="kid"><option value="0">First kid</option><option value="1">Second kid</option></select></label>
+      <label class="field"><span>Entry</span><select name="type"><option value="chore">Chore earnings</option><option value="gift">Gift money</option><option value="spend">Spent from Spend jar</option></select></label>
+      <label class="field"><span>Amount ($)</span><input type="number" name="amount" value="5" min="0" step="0.01"></label>
+      <label class="field"><span>Note</span><input type="text" name="note" placeholder="What it was for"></label>
+    </form>
+    <div class="actions">
+      <button type="submit" form="entry">Add entry</button>
+      <button type="button" id="pay-allowance" class="ghost">Pay allowance to both kids</button>
+      <button type="button" id="pay-interest" class="ghost">Pay interest on Save jars</button>
+      <button type="button" id="reset" class="ghost">Reset to sample</button>
+    </div>
+    <p class="note" id="entry-msg" aria-live="polite"></p>
+  </section>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Money in (allowance, chore earnings and gifts) is split across three jars, Spend, Save and Give, by the percentages set for each kid. The split works to the cent: 10.00 at 33/33/33 becomes 3.34, 3.33 and 3.33, so the jars always add up to what came in.</p>
+    <p>Spending takes money out of the Spend jar only, and the page refuses a spend larger than the Spend balance. Interest is the percent you set, paid on the Save jar: 5% on 24.80 is <code>24.80 x 5 / 100 = 1.24</code>.</p>
+    <p>Savings goal progress is the Save jar balance divided by the goal amount, capped at 100%. Each balance is the sum of the history, so the history is the single record of every change.</p>
+    <p>Limits: this is a household teaching tool. No money moves to a real account, and the interest rate is a rule the parent chooses. Everything is saved in this browser only.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/kids-money-jars">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>
